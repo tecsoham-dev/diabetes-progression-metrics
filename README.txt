@@ -1,100 +1,187 @@
-DIABETES PROGRESSION METRICS
-============================
 
-PROJECT OVERVIEW
-----------------
-This Python project performs descriptive analysis of a diabetes dataset.
-It separates records into diabetes and non-diabetes groups, calculates
-patient counts and percentages, compares mean BMI and mean blood glucose,
-and displays a dashboard with three charts and a summary.
+============================================================
+          DIABETES PROGRESSION METRICS PROJECT
+============================================================
 
-This is a descriptive data-analysis project. It does not diagnose patients
-or train a machine-learning prediction model.
+1. PROJECT OVERVIEW
+-------------------
 
-FILES
------
-main.py                         Main program; run this file.
-cleaning.py                     Loads the CSV and removes duplicate rows.
-analysis.py                     Calculates patient statistics and averages.
-visualization.py                Creates and displays the dashboard.
-diabetes_prediction_dataset.csv Original Kaggle dataset.
-requirements.txt                Required Python libraries.
-RUN_PROJECT.bat                 Windows launcher.
-PREPARE_OFFLINE.bat              Downloads packages for offline installation.
+This project performs exploratory data analysis on a diabetes
+prediction dataset using Python.
 
-REQUIREMENTS
-------------
-- Windows 10/11
-- Python installed and available as 'py' or 'python'
-- Internet for first-time package installation, unless dependencies are
-  already installed or an offline wheelhouse is included.
+It analyses patient information and compares diabetes-related
+metrics across demographic groups, health conditions, smoking
+history and clinical measurements.
 
-RUN IN VS CODE (INTERNET AVAILABLE)
------------------------------------
-1. Extract the ZIP file to a normal folder (for example, Desktop).
-2. Open that folder in Visual Studio Code: File > Open Folder.
-3. Open Terminal > New Terminal.
-4. Install dependencies:
+The project uses Pandas for data analysis, Matplotlib and
+Seaborn for data visualisation.
 
-   py -m pip install --index-url https://pypi.org/simple -r requirements.txt
-
-   If 'py' is unavailable, use:
-
-   python -m pip install --index-url https://pypi.org/simple -r requirements.txt
-
-5. Run the project:
-
-   py main.py
-
-   Or use 'python main.py' if the Python Launcher ('py') is unavailable.
-
-EASIEST WINDOWS METHOD
+2. DATASET INFORMATION
 ----------------------
-Double-click RUN_PROJECT.bat. It checks whether the libraries are already
-available. If not, it installs them from an included wheelhouse folder
-(offline mode), or from the official PyPI package index (internet mode).
-Then it runs main.py.
 
-PREPARE FOR AN OFFLINE COLLEGE DEMO
------------------------------------
-If the presentation computer may not have internet:
-1. On a Windows computer with internet, run PREPARE_OFFLINE.bat.
-2. This downloads the required Windows wheel packages into a folder named
-   wheelhouse.
-3. Keep wheelhouse in the project folder when creating/sharing the ZIP.
-4. On the presentation computer, extract the ZIP and double-click
-   RUN_PROJECT.bat. It will install from wheelhouse without internet.
+Dataset file: diabetes_prediction_dataset.csv
 
-For the most reliable offline setup, prepare wheelhouse using the same
-Python major/minor version and Windows architecture as the presentation
-computer. The college computer previously appeared to use Python 3.14
-64-bit; confirm with 'py --version' and 'py -c "import struct; print(struct.calcsize(\'P\')*8)"'.
+Original records: 100,000
+Columns: 9
 
-EXPECTED RESULTS ON THE PROVIDED DATASET
-----------------------------------------
-The cleaning script removes exact duplicate rows. For the supplied CSV,
-the expected cleaned record count is 96,146. The analysis previously
-reported:
-- Diabetes group: 8,482 records (8.82%)
-- Non-diabetes group: 87,664 records (91.18%)
-- Mean BMI: 32.00 (diabetes), 26.87 (non-diabetes)
-- Mean blood glucose: 194.03 (diabetes), 132.82 (non-diabetes)
+The dataset contains the following columns:
 
-Small display differences can occur due to rounding or software versions.
+1. gender
+2. age
+3. hypertension
+4. heart_disease
+5. smoking_history
+6. bmi
+7. HbA1c_level
+8. blood_glucose_level
+9. diabetes
 
-DATASET COLUMNS
----------------
-The dataset includes gender, age, hypertension, heart_disease,
-smoking_history, bmi, HbA1c_level, blood_glucose_level, and diabetes.
-The diabetes column uses 1 for the diabetes group and 0 for the
-non-diabetes group.
+3. DATA CLEANING
+----------------
 
-SOURCE
-------
-Dataset: https://www.kaggle.com/datasets/iammustafatz/diabetes-prediction-dataset
-Original project repository: https://github.com/shrutishaw298-ctrl/mini.project_python
+The cleaning module performs the following operations:
 
-DATA CLEANING NOTE
+- Loads the original CSV dataset.
+- Checks whether all required columns are present.
+- Checks for missing values.
+- Removes rows containing missing values.
+- Identifies and removes duplicate records.
+- Saves the cleaned dataset as:
+  cleaned_diabetes_dataset.csv
+
+4. DATA ANALYSIS
+----------------
+
+The project performs the following analyses:
+
+A. Overall Patient Statistics
+   - Total number of patients.
+   - Number of diabetes patients.
+   - Number of non-diabetes patients.
+   - Diabetes and non-diabetes percentages.
+
+B. Demographic Analysis
+   - Diabetes comparison by gender.
+   - Diabetes comparison across age groups.
+
+C. Health Condition Analysis
+   - Diabetes comparison by hypertension.
+   - Diabetes comparison by heart disease.
+
+D. Lifestyle Analysis
+   - Diabetes comparison by smoking history.
+
+E. Clinical Measurement Analysis
+   - BMI comparison.
+   - HbA1c level comparison.
+   - Blood glucose level comparison.
+   - Mean, median and standard deviation.
+   - Correlation analysis between clinical measurements.
+
+F. Combined Health Condition Analysis
+   - Patients with neither hypertension nor heart disease.
+   - Patients with hypertension only.
+   - Patients with heart disease only.
+   - Patients with both conditions.
+
+5. DATA VISUALISATION
+---------------------
+
+The project generates a dashboard containing 10 charts:
+
+1. Patient distribution.
+2. Diabetes percentage by gender.
+3. Diabetes percentage by age group.
+4. Diabetes percentage by health condition.
+5. Diabetes percentage by smoking history.
+6. BMI distribution by diabetes status.
+7. HbA1c distribution by diabetes status.
+8. Blood glucose distribution by diabetes status.
+9. Correlation heatmap.
+10. Diabetes percentage by combined health conditions.
+
+Dashboard output:
+diabetes_analysis_dashboard.png
+
+6. PROJECT FILES
+----------------
+
+main.py
+    Main program that runs the complete project.
+
+cleaning.py
+    Loads and cleans the dataset.
+
+analysis.py
+    Performs statistical calculations and comparisons.
+
+visualization.py
+    Generates the dashboard and charts.
+
+diabetes_prediction_dataset.csv
+    Original dataset.
+
+cleaned_diabetes_dataset.csv
+    Cleaned dataset generated by the program.
+
+requirements.txt
+    Contains the required Python libraries.
+
+7. TECHNOLOGIES USED
+--------------------
+
+Python
+Pandas
+Matplotlib
+Seaborn
+
+8. HOW TO INSTALL AND RUN
+-------------------------
+
+Step 1: Install Python.
+
+Step 2: Open the project folder in VS Code.
+
+Step 3: Open the terminal.
+
+Step 4: Install the required libraries:
+
+    py -m pip install -r requirements.txt
+
+Step 5: Run the project:
+
+    py main.py
+
+Step 6: View the generated dashboard and output tables.
+
+9. KEY DATASET FINDINGS
+-----------------------
+
+After removing duplicate records, the dataset contains
+96,146 records.
+
+The analysis found differences in average BMI, HbA1c
+and blood glucose levels between the diabetes and
+non-diabetes groups.
+
+It also found variations in diabetes percentages across
+gender, age groups, health conditions and smoking-history
+categories.
+
+The combined health-condition analysis compares patients
+with hypertension and heart disease in four groups.
+
+10. IMPORTANT NOTE
 ------------------
-The current cleaning function removes duplicate rows. It does not implement
-an explicit missing-value treatment step.
+
+This project is intended for educational and descriptive
+data-analysis purposes.
+
+The findings describe patterns and associations in the
+provided dataset. They do not establish cause and effect,
+provide a medical diagnosis or predict future diabetes
+progression.
+
+============================================================
+                 PROJECT COMPLETED
+============================================================
